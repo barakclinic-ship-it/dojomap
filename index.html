@@ -152,6 +152,31 @@ input.pass::-webkit-outer-spin-button,input.pass::-webkit-inner-spin-button{-web
 textarea.paste{width:100%;min-height:200px;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:15px;line-height:1.6;outline:0;background:var(--soft)}
 textarea.paste:focus{border-color:var(--blue);background:#fff}
 
+/* home */
+.newg{width:100%;display:flex;align-items:center;gap:14px;background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:18px;text-align:start}
+.newg .circ{width:54px;height:54px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--blue);flex:none}
+.newg .circ svg{width:26px;height:26px}
+.newg b{display:block;font-size:17px;font-weight:500}
+.newg span{font-size:13px;color:var(--mute)}
+.newg:active{background:var(--sky)}
+.gc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:var(--r);background:#fff;margin-bottom:8px;padding:10px 6px 10px 12px}
+.gc:active{background:var(--soft)}
+.gc .dt{width:52px;flex:none;text-align:center;background:var(--sky);border-radius:14px;padding:6px 0;color:var(--blue-d)}
+.gc .dt b{display:block;font-size:20px;line-height:1.1}
+.gc .dt span{font-size:11px}
+.gc .in{flex:1;min-width:0;cursor:pointer}
+.gc .t{font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc .c{font-size:12.5px;color:var(--mute);margin-top:2px}
+.gc .c .r{color:var(--danger)}
+.gc .mb{height:4px;border-radius:9px;background:var(--sky);overflow:hidden;margin-top:7px}
+.gc .mb i{display:block;height:100%;background:var(--blue)}
+.gc .del{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#b3c4d1;flex:none}
+.gc .del svg{width:19px;height:19px}
+.gc .del:active{background:#fdeeee;color:var(--danger)}
+.pick{width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px;border-bottom:1px solid var(--line);text-align:start;font-size:15px}
+.pick:last-child{border-bottom:0}
+.pick small{color:var(--mute);font-size:12px}
+
 /* bottom bar */
 .bbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);
   padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
@@ -217,7 +242,8 @@ textarea.paste:focus{border-color:var(--blue);background:#fff}
 <body>
 
 <header>
-  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 12.5l2.3 2.3 4.7-4.8"/></svg></div><h1>avarti<small id="hSub">קורס מדריכים</small></h1></div>
+  <button class="ib hide" id="backBtn" aria-label="חזרה" style="margin-inline-end:4px;color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="brand" id="brand" style="flex:1;cursor:pointer"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 12.5l2.3 2.3 4.7-4.8"/></svg></div><h1>avarti<small id="hSub">ציונים והערות</small></h1></div>
   <div class="hbtns">
     <button class="ib hide" id="camBtn2" aria-label="צילום דף נוסף"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg></button>
     <button class="ib hide" id="instBtn" aria-label="התקנה כאפליקציה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></button>
@@ -227,13 +253,24 @@ textarea.paste:focus{border-color:var(--blue);background:#fff}
 </header>
 
 <main>
+  <!-- home -->
+  <section id="vHome">
+    <button class="newg" id="newBtn"><div class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div><b>קבוצה חדשה</b><span>צילום דף נוכחות או הקלדת שמות</span></div></button>
+    <div class="sechead"><h2>הקבוצות שלי</h2><small id="gCount"></small></div>
+    <div id="gList"></div>
+  </section>
+
   <!-- start -->
-  <section id="vStart">
+  <section id="vStart" class="hide">
+    <div class="metacard" style="margin-bottom:14px">
+      <div class="fr"><label for="dTitle">שם הקבוצה</label><input id="dTitle" placeholder="למשל: קורס מדריכים – מפגש 4"></div>
+      <div class="fr"><label for="dDate">תאריך</label><input id="dDate" type="date"></div>
+      <div class="fr"><label for="passStart">ציון עובר</label><input class="pass" id="passStart" type="number" inputmode="numeric" min="0" max="100"><span class="hint">ומעלה</span></div>
+    </div>
     <div class="hero">
       <div class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg></div>
       <h2>צלמו את דף הנוכחות</h2>
       <p>השמות יזוהו מהתמונה ויסודרו לפי א״ב.<br>אחר כך מזינים ציון והערה לכל אחד.</p>
-      <div class="passbox"><label for="passStart">ציון עובר</label><input class="pass" id="passStart" type="number" inputmode="numeric" min="0" max="100"></div>
       <div class="row2">
         <button class="btn pri" id="capBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>צילום</button>
         <button class="btn sec" id="galBtn">מהגלריה</button>
@@ -241,7 +278,7 @@ textarea.paste:focus{border-color:var(--blue);background:#fff}
       <div class="or">או</div>
       <div class="row2">
         <button class="btn ghost" id="typeBtn">הקלדה / הדבקת שמות</button>
-        <button class="btn ghost" id="courseBtn">רשימת הקורס (21)</button>
+        <button class="btn ghost" id="copyBtn">שמות מקבוצה קיימת</button>
       </div>
     </div>
     <div class="status" id="ocrStatus"></div>
@@ -264,7 +301,7 @@ textarea.paste:focus{border-color:var(--blue);background:#fff}
   <!-- main list -->
   <section id="vList" class="hide">
     <div class="metacard">
-      <div class="fr"><label for="mTitle">נושא</label><input id="mTitle" placeholder="למשל: הדרכה מעשית – מפגש 4"></div>
+      <div class="fr"><label for="mTitle">שם הקבוצה</label><input id="mTitle" placeholder="למשל: קורס מדריכים – מפגש 4"></div>
       <div class="fr"><label for="mDate">תאריך</label><input id="mDate" type="date"></div>
       <div class="fr"><label for="mPass">ציון עובר</label><input class="pass" id="mPass" type="number" inputmode="numeric" min="0" max="100"><span class="hint">ומעלה · מתחת לזה מסומן באדום</span></div>
     </div>
@@ -290,18 +327,20 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const coll=new Intl.Collator('he',{sensitivity:'base',numeric:true});
 const KEY='eval-po-v1';
-const COURSE=["אסף פידר","נתיב כהן","דניאל עוזיאל","טל גרציאני","תום מילר","שליו קורן","מוריה מילמן","גיא הרצמן","רועי שושן","יהודה אהרון","מעיין חלבי","אור עטיה","יבגני מיאסוידוב","יותם ציון","מתן קניאז דיאמונד","קובי פרייפלד","דנה מגדי","עידו פרג׳י","לוקה לוי","נדב","גולן מיזי"];
 const ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 11-4.7M16 16l5 5M21 16l-5 5"/></svg>';
 const LOGO_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 12.5l2.3 2.3 4.7-4.8"/></svg>';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=()=>Math.random().toString(36).slice(2,10);
 
-let S={title:'',date:today(),pass:60,students:[]};
-try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.students))S=v}catch(e){}
-if(S.pass==null||S.pass==='')S.pass=60;
+const DBKEY='avarti-db-v1';
+let DB={evals:[],lastPass:60};
+try{const v=JSON.parse(localStorage.getItem(DBKEY)||'null');if(v&&Array.isArray(v.evals))DB=v;
+  else{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&Array.isArray(o.students)&&o.students.length){DB.evals.push({id:uid(),title:o.title||'',date:o.date||today(),pass:o.pass??60,students:o.students,created:Date.now(),updated:Date.now()})}}}catch(e){}
+let S=null;            // the open group (an object inside DB.evals)
+let D=null;            // draft settings for a new group, before it has names
 const PASS=()=>Number(S.pass)||0;
 const isFail=s=>!s.absent&&s.grade!==''&&+s.grade<PASS();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(S)S.updated=Date.now();try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}};
 
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
 function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('sheet').classList.add('on');$('back').classList.add('on')}
@@ -309,10 +348,16 @@ function closeSheet(){$('sheet').classList.remove('on');$('back').classList.remo
 $('back').onclick=closeSheet;
 
 /* ---------- views ---------- */
+let curView='vHome';
 function show(v){
-  ['vStart','vReview','vList'].forEach(x=>$(x).classList.toggle('hide',x!==v));
-  const L=v==='vList';
+  curView=v;
+  ['vHome','vStart','vReview','vList'].forEach(x=>$(x).classList.toggle('hide',x!==v));
+  const L=v==='vList',H=v==='vHome';
   ['camBtn2','menuBtn','bbar'].forEach(x=>$(x).classList.toggle('hide',!L));
+  $('backBtn').classList.toggle('hide',H);
+  $('shareBtn').classList.toggle('hide',!H);
+  if(!H)$('instBtn').classList.add('hide');else if(deferredPrompt)$('instBtn').classList.remove('hide');
+  $('hSub').textContent=L?(S.title||'קבוצה ללא שם'):v==='vHome'?'ציונים והערות':'קבוצה חדשה';
   window.scrollTo(0,0);
 }
 
@@ -371,13 +416,14 @@ $('rvList').addEventListener('input',e=>{const i=e.target.dataset.e;if(i!=null)r
 function rvAdd(){const v=$('rvAdd').value.trim();if(!v)return;review.rows.push({name:v,on:true});$('rvAdd').value='';renderReview()}
 $('rvAddBtn').onclick=rvAdd;$('rvAdd').onkeydown=e=>{if(e.key==='Enter')rvAdd()};
 $('rvMore').onclick=()=>$('fCam').click();
-$('rvCancel').onclick=()=>{review={imgs:[],rows:[]};show(S.students.length?'vList':'vStart')};
+$('rvCancel').onclick=()=>{review={imgs:[],rows:[]};show(S?'vList':'vStart')};
 $('rvOk').onclick=()=>{
   const names=review.rows.filter(r=>r.on).map(r=>r.name.trim()).filter(Boolean);
   if(!names.length){toast('לא נבחרו שמות');return}
   addNames(names);review={imgs:[],rows:[]};
 };
 function addNames(names){
+  if(!S){S={id:uid(),title:D.title.trim(),date:D.date||today(),pass:D.pass,students:[],created:Date.now(),updated:Date.now()};DB.evals.push(S);DB.lastPass=D.pass;D=null}
   const have=new Set(S.students.map(s=>s.name));
   names.forEach(n=>{if(!have.has(n)){have.add(n);S.students.push({id:uid(),name:n,grade:'',note:'',absent:false})}});
   save();renderList();show('vList');
@@ -389,7 +435,12 @@ $('galBtn').onclick=()=>$('fGal').click();
 $('camBtn2').onclick=()=>$('fCam').click();
 $('fCam').onchange=e=>{const f=[...e.target.files];e.target.value='';ocrFiles(f)};
 $('fGal').onchange=e=>{const f=[...e.target.files];e.target.value='';ocrFiles(f)};
-$('courseBtn').onclick=()=>addNames(COURSE);
+$('copyBtn').onclick=()=>{
+  const ev=sortedEvals().filter(e=>e!==S&&e.students.length);
+  if(!ev.length){toast('אין עדיין קבוצות קודמות');return}
+  openSheet(`<h2>שמות מקבוצה קיימת</h2><div class="metacard">${ev.map(e=>`<button class="pick" data-id="${e.id}"><span>${esc(e.title||'קבוצה ללא שם')}</span><small>${fDate(e.date)} · ${e.students.length} שמות</small></button>`).join('')}</div><p style="font-size:12px;color:var(--mute);text-align:center">רק השמות מועתקים — בלי ציונים והערות</p>`);
+  $('sheet').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{const e=DB.evals.find(x=>x.id===b.dataset.id);closeSheet();addNames(e.students.map(x=>x.name))});
+};
 $('typeBtn').onclick=()=>{
   openSheet(`<h2>הקלדה / הדבקת שמות</h2><textarea class="paste" id="pasteT" placeholder="שם אחד בכל שורה"></textarea><div class="acts"><button class="btn sec" id="pX">ביטול</button><button class="btn pri" id="pOk">הוספה</button></div>`);
   $('pX').onclick=closeSheet;
@@ -431,7 +482,6 @@ function rowHTML(s){
 }
 function renderList(flashId){
   $('mTitle').value=S.title||'';$('mPass').value=S.pass;$('mDate').value=S.date||today();
-  $('hSub').textContent=S.title||'קורס מדריכים';
   // FLIP: remember positions
   const before={};document.querySelectorAll('#list .st').forEach(el=>before[el.dataset.id]=el.getBoundingClientRect().top);
   const o=ordered();let h='';
@@ -497,22 +547,25 @@ function editSheet(s){
 }
 function addOne(){const v=$('addName').value.trim();if(!v)return;$('addName').value='';const s={id:uid(),name:v,grade:'',note:'',absent:false};S.students.push(s);save();renderList(s.id)}
 $('addBtn').onclick=addOne;$('addName').onkeydown=e=>{if(e.key==='Enter')addOne()};
-$('mTitle').oninput=e=>{S.title=e.target.value;$('hSub').textContent=S.title||'קורס מדריכים';save()};
+$('mTitle').oninput=e=>{S.title=e.target.value;$('hSub').textContent=S.title||'קבוצה ללא שם';save()};
 $('mDate').onchange=e=>{S.date=e.target.value;save()};
-function setPass(v,el){const n=Number(v);if(v===''||!Number.isFinite(n)||n<0||n>100){el.value=S.pass;return}S.pass=Math.round(n);save();if(S.students.length)renderList()}
+function setPass(v,el){const n=Number(v);if(v===''||!Number.isFinite(n)||n<0||n>100){el.value=S.pass;return}S.pass=Math.round(n);DB.lastPass=S.pass;save();renderList()}
 $('mPass').onchange=e=>setPass(e.target.value.trim(),e.target);
-$('passStart').onchange=e=>setPass(e.target.value.trim(),e.target);
-$('passStart').value=S.pass;
+$('passStart').onchange=e=>{const n=Number(e.target.value);if(e.target.value===''||!(n>=0&&n<=100)){e.target.value=D.pass;return}D.pass=Math.round(n)};
+$('dTitle').oninput=e=>D.title=e.target.value;
+$('dDate').onchange=e=>D.date=e.target.value;
 $('menuBtn').onclick=()=>{
   openSheet(`<h2>אפשרויות</h2>
   <button class="btn sec full" id="oCam" style="margin-bottom:8px">צילום דף נוכחות נוסף</button>
   <button class="btn sec full" id="oType" style="margin-bottom:8px">הקלדה / הדבקת שמות</button>
   <button class="btn sec full" id="oGr" style="margin-bottom:8px">איפוס ציונים והערות (השמות נשארים)</button>
-  <button class="btn dan full" id="oNew">הערכה חדשה (מחיקת הכל)</button>`);
+  <button class="btn sec full" id="oDup" style="margin-bottom:8px">קבוצה חדשה עם אותם שמות</button>
+  <button class="btn dan full" id="oNew">מחיקת הקבוצה</button>`);
   $('oCam').onclick=()=>{closeSheet();$('fCam').click()};
   $('oType').onclick=()=>{closeSheet();setTimeout(()=>$('typeBtn').click(),280)};
   $('oGr').onclick=()=>{if(!confirm('לאפס את כל הציונים וההערות?'))return;S.students.forEach(s=>{s.grade='';s.note='';s.absent=false});save();closeSheet();renderList()};
-  $('oNew').onclick=()=>{if(!confirm('למחוק את כל הרשימה ולהתחיל הערכה חדשה?'))return;S={title:'',date:today(),pass:S.pass,students:[]};save();closeSheet();$('passStart').value=S.pass;show('vStart')};
+  $('oDup').onclick=()=>{const c={id:uid(),title:S.title,date:today(),pass:S.pass,students:S.students.map(x=>({id:uid(),name:x.name,grade:'',note:'',absent:false})),created:Date.now(),updated:Date.now()};DB.evals.push(c);S=c;save();closeSheet();renderList();show('vList');toast('נוצרה קבוצה חדשה עם אותם שמות')};
+  $('oNew').onclick=()=>{if(!confirm(`למחוק את הקבוצה "${S.title||'ללא שם'}" עם כל הציונים?`))return;DB.evals=DB.evals.filter(e=>e!==S);S=null;save();closeSheet();goHome()};
 };
 
 /* ---------- PDF ---------- */
@@ -562,8 +615,35 @@ window.addEventListener('appinstalled',()=>{deferredPrompt=null;$('instBtn').cla
 $('instBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null;$('instBtn').classList.add('hide')};
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
+/* ---------- home ---------- */
+const sortedEvals=()=>[...DB.evals].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.created-a.created);
+const evStats=e=>{const pr=e.students.filter(s=>!s.absent),g=pr.filter(s=>s.grade!=='').map(s=>+s.grade),p=Number(e.pass)||0;
+  return {present:pr.length,graded:g.length,avg:g.length?g.reduce((a,b)=>a+b,0)/g.length:null,fail:g.filter(v=>v<p).length}};
+const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/></svg>';
+function renderHome(){
+  const ev=sortedEvals();
+  $('gCount').textContent=ev.length?ev.length+' קבוצות':'';
+  $('gList').innerHTML=ev.length?ev.map(e=>{const t=evStats(e),d=e.date?new Date(e.date+'T12:00'):null;
+    return `<div class="gc" data-id="${e.id}"><div class="dt"><b>${d?d.getDate():'—'}</b><span>${d?d.toLocaleDateString('he-IL',{month:'short'}):''}</span></div>
+      <div class="in" data-open="1"><div class="t">${esc(e.title||'קבוצה ללא שם')}</div>
+      <div class="c">נבחנו ${t.graded}/${t.present}${t.avg!=null?` · ממוצע ${fmtAvg(t.avg)}`:''}${t.fail?` · <span class="r">${t.fail} לא עברו</span>`:''}</div>
+      <div class="mb"><i style="width:${t.present?t.graded/t.present*100:0}%"></i></div></div>
+      <button class="del" data-del="1" aria-label="מחיקת קבוצה">${TRASH}</button></div>`}).join('')
+    :'<div class="status" style="padding:30px 0">עוד אין קבוצות — לחצו על "קבוצה חדשה"</div>';
+}
+$('gList').addEventListener('click',e=>{
+  const card=e.target.closest('.gc');if(!card)return;const ev=DB.evals.find(x=>x.id===card.dataset.id);
+  if(e.target.closest('[data-del]')){if(!confirm(`למחוק את הקבוצה "${ev.title||'ללא שם'}" עם כל הציונים וההערות?`))return;DB.evals=DB.evals.filter(x=>x!==ev);save();renderHome();toast('הקבוצה נמחקה');return}
+  S=ev;renderList();show('vList');
+});
+function goHome(){S=null;D=null;review={imgs:[],rows:[]};$('ocrStatus').innerHTML='';renderHome();show('vHome')}
+function newGroup(){S=null;D={title:'',date:today(),pass:DB.lastPass??60};$('dTitle').value='';$('dDate').value=D.date;$('passStart').value=D.pass;$('ocrStatus').innerHTML='';show('vStart')}
+$('newBtn').onclick=newGroup;
+$('brand').onclick=()=>{if(curView!=='vHome')goHome()};
+$('backBtn').onclick=()=>{if(curView==='vReview'){review={imgs:[],rows:[]};show(S?'vList':'vStart')}else goHome()};
+
 /* ---------- init ---------- */
-if(S.students.length){renderList();show('vList')}else show('vStart');
+save();goHome();
 </script>
 </body>
 </html>
