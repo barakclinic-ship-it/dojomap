@@ -1,7 +1,7 @@
 {
-  "name": "dojomaps",
-  "short_name": "dojomaps",
-  "description": "כל מכוני אמנויות הלחימה סביבך",
+  "name": "avarti",
+  "short_name": "avarti",
+  "description": "ציונים והערות להדרכות – מצלמים דף נוכחות ומפיקים PDF",
   "lang": "he",
   "dir": "rtl",
   "id": "./",
@@ -9,26 +9,11 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#fbf8ef",
-  "theme_color": "#fbf8ef",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
