@@ -237,15 +237,65 @@ textarea.paste:focus{border-color:var(--blue);background:#fff}
 .ptr.off .g{font-size:15px;font-weight:500;color:#93a3af}
 .ppsec{font-size:15px;font-weight:600;color:#7b93a6;margin:18px 4px 6px}
 .ppf{display:flex;justify-content:space-between;color:#9fb3c2;font-size:12px;padding-top:10px;border-top:1px solid #eef4f9}
+
+/* v3: groups → sessions */
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.seg .gchip{flex:none;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink)}
+.seg .gchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.sel{width:100%;height:46px;border:1px solid var(--line);border-radius:14px;padding:0 12px;background:var(--soft);font:inherit;font-size:15px;color:var(--ink);margin-bottom:10px}
+.ckrow{display:flex;align-items:center;gap:10px;font-size:14px;margin:4px 2px 12px}
+.ckrow input{width:20px;height:20px;accent-color:var(--blue)}
+.plist{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.pl{display:flex;align-items:center;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line);width:100%;text-align:start}
+.pl:last-child{border-bottom:0}
+.pl:active{background:var(--soft)}
+.pl .av{width:34px;height:34px;border-radius:50%;background:var(--sky);color:var(--blue-d);display:grid;place-items:center;font-weight:500;font-size:14px;flex:none}
+.pl .n{flex:1;font-size:15px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl .s{font-size:12px;color:var(--mute)}
+.pl .g{font-size:18px;font-weight:700;color:var(--blue-d);min-width:42px;text-align:center}
+.pl .g.r{color:var(--danger)}
+.pl .g.e{color:#c4d3de;font-weight:400}
+.dayh{font-size:13px;color:var(--mute);margin:14px 4px 8px;font-weight:500}
+.newsess{width:100%;margin:4px 0 4px}
+.prs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 14px}
+.prs div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}
+.prs b{display:block;font-size:24px;color:var(--blue-d);line-height:1.1}
+.prs span{font-size:11px;color:var(--mute)}
+.prs .red b{color:var(--danger)}
+.sl{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.sl:last-child{border-bottom:0}
+.sl .d{flex:1;min-width:0}
+.sl .d b{display:block;font-size:14px;font-weight:500}
+.sl .d span{font-size:12px;color:var(--mute);white-space:pre-wrap}
+.sl .g{font-size:20px;font-weight:700;color:var(--blue-d)}
+.sl .g.r{color:var(--danger)}
+.sl .g.o{font-size:12px;font-weight:400;color:var(--mute)}
+/* pdf matrix / person */
+.pmx{display:grid;align-items:center;min-height:44px;border-bottom:1px solid #eef4f9;font-size:14px;text-align:center}
+.pmx.th{background:#e3f3fd;border-radius:12px;border:0;font-weight:600;color:#1287c7;min-height:48px;font-size:13px;line-height:1.2}
+.pmx.th small{display:block;font-weight:400;font-size:10px;color:#7b93a6}
+.pmx.z{background:#f9fcff}
+.pmx .nm{text-align:start;font-size:16px;font-weight:500;padding-inline-start:10px}
+.pmx .v{font-size:20px;font-weight:800;color:#1fa0e0}
+.pmx .v.f{color:#e25c5c}
+.pmx .v.e{color:#c4d3de;font-weight:400;font-size:16px}
+.pmx .ab{color:#93a3af;font-size:11px;background:#eef1f4;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.pmx .avg{font-size:22px;font-weight:900;color:#1287c7;background:#f3faff;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.pmx .avg.f{color:#e25c5c;background:#fff5f5}
+.pmx.tf{font-weight:600;background:#f3faff;color:#3d5a70}
+.pmx.tf .v{font-size:16px;color:#3d5a70}
+.ppsh{font-size:20px;font-weight:700;margin:20px 0 4px;color:#12304a;display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid #e3f3fd;padding-top:14px}
+.ppsh span{font-size:14px;color:#7b93a6;font-weight:400}
+.ppsh:first-child{border-top:0;padding-top:0;margin-top:0}
 </style>
 </head>
 <body>
 
 <header>
   <button class="ib hide" id="backBtn" aria-label="חזרה" style="margin-inline-end:4px;color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-  <div class="brand" id="brand" style="flex:1;cursor:pointer"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 12.5l2.3 2.3 4.7-4.8"/></svg></div><h1>avarti<small id="hSub">ציונים והערות</small></h1></div>
+  <div class="brand" id="brand" style="flex:1;cursor:pointer;min-width:0"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 12.5l2.3 2.3 4.7-4.8"/></svg></div><h1 style="min-width:0">avarti<small id="hSub" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ציונים והערות</small></h1></div>
   <div class="hbtns">
-    <button class="ib hide" id="camBtn2" aria-label="צילום דף נוסף"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+    <button class="ib hide" id="camBtn2" aria-label="הוספת שמות מצילום"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg></button>
     <button class="ib hide" id="instBtn" aria-label="התקנה כאפליקציה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg></button>
     <button class="ib" id="shareBtn" aria-label="שיתוף האפליקציה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.7l6.6-3.9M8.7 13.3l6.6 3.9"/></svg></button>
     <button class="ib hide" id="menuBtn" aria-label="אפשרויות"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></svg></button>
@@ -253,23 +303,22 @@ textarea.paste:focus{border-color:var(--blue);background:#fff}
 </header>
 
 <main>
-  <!-- home -->
+  <!-- home: groups -->
   <section id="vHome">
     <button class="newg" id="newBtn"><div class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div><b>קבוצה חדשה</b><span>צילום דף נוכחות או הקלדת שמות</span></div></button>
     <div class="sechead"><h2>הקבוצות שלי</h2><small id="gCount"></small></div>
     <div id="gList"></div>
   </section>
 
-  <!-- start -->
+  <!-- new group -->
   <section id="vStart" class="hide">
     <div class="metacard" style="margin-bottom:14px">
-      <div class="fr"><label for="dTitle">שם הקבוצה</label><input id="dTitle" placeholder="למשל: קורס מדריכים – מפגש 4"></div>
-      <div class="fr"><label for="dDate">תאריך</label><input id="dDate" type="date"></div>
+      <div class="fr"><label for="dTitle">שם הקבוצה</label><input id="dTitle" placeholder="למשל: קורס מדריכים 2026"></div>
       <div class="fr"><label for="passStart">ציון עובר</label><input class="pass" id="passStart" type="number" inputmode="numeric" min="0" max="100"><span class="hint">ומעלה</span></div>
     </div>
     <div class="hero">
       <div class="circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-      <h2>צלמו את דף הנוכחות</h2>
+      <h2 id="startH">צלמו את דף הנוכחות</h2>
       <p>השמות יזוהו מהתמונה ויסודרו לפי א״ב.<br>אחר כך מזינים ציון והערה לכל אחד.</p>
       <div class="row2">
         <button class="btn pri" id="capBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>צילום</button>
@@ -284,7 +333,7 @@ textarea.paste:focus{border-color:var(--blue);background:#fff}
     <div class="status" id="ocrStatus"></div>
   </section>
 
-  <!-- review -->
+  <!-- review OCR -->
   <section id="vReview" class="hide">
     <div class="sechead" style="margin-top:4px"><h2>בדיקת השמות שזוהו</h2><small id="rvCount"></small></div>
     <div class="rvimg" id="rvImgs"></div>
@@ -293,20 +342,33 @@ textarea.paste:focus{border-color:var(--blue);background:#fff}
     <div class="addrow"><input id="rvAdd" placeholder="הוספת שם שלא זוהה…" enterkeyhint="done"><button class="btn sec" id="rvAddBtn">הוספה</button></div>
     <div class="acts" style="margin-top:16px">
       <button class="btn sec" id="rvMore">צילום דף נוסף</button>
-      <button class="btn pri" id="rvOk">יצירת רשימה</button>
+      <button class="btn pri" id="rvOk">אישור השמות</button>
     </div>
     <button class="btn ghost full" id="rvCancel" style="margin-top:4px">ביטול</button>
   </section>
 
-  <!-- main list -->
-  <section id="vList" class="hide">
+  <!-- group: sessions + people -->
+  <section id="vGroup" class="hide">
     <div class="metacard">
-      <div class="fr"><label for="mTitle">שם הקבוצה</label><input id="mTitle" placeholder="למשל: קורס מדריכים – מפגש 4"></div>
-      <div class="fr"><label for="mDate">תאריך</label><input id="mDate" type="date"></div>
-      <div class="fr"><label for="mPass">ציון עובר</label><input class="pass" id="mPass" type="number" inputmode="numeric" min="0" max="100"><span class="hint">ומעלה · מתחת לזה מסומן באדום</span></div>
+      <div class="fr"><label for="gName">שם הקבוצה</label><input id="gName" placeholder="שם הקבוצה"></div>
+      <div class="fr"><label for="gPass">ציון עובר</label><input class="pass" id="gPass" type="number" inputmode="numeric" min="0" max="100"><span class="hint">ומעלה · מתחת לזה באדום</span></div>
+    </div>
+    <div class="sechead"><h2>הדרכות</h2><small id="sCount"></small></div>
+    <button class="btn pri full newsess" id="newSessBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>רשימת ציונים חדשה</button>
+    <div id="sList"></div>
+    <div class="sechead"><h2>משתתפים</h2><small id="pCount"></small></div>
+    <div class="plist" id="pList"></div>
+    <div class="addrow"><input id="gAdd" placeholder="הוספת משתתף/ת…" enterkeyhint="done"><button class="btn sec" id="gAddBtn">הוספה</button></div>
+  </section>
+
+  <!-- session grading -->
+  <section id="vSess" class="hide">
+    <div class="metacard">
+      <div class="fr"><label for="xLabel">שם ההדרכה</label><input id="xLabel" placeholder="למשל: הדרכת בוקר"></div>
+      <div class="fr"><label for="xDate">תאריך</label><input id="xDate" type="date"></div>
     </div>
     <div id="list"></div>
-    <div class="addrow"><input id="addName" placeholder="הוספת סטודנט/ית…" enterkeyhint="done"><button class="btn sec" id="addBtn">הוספה</button></div>
+    <div class="addrow"><input id="addName" placeholder="הוספת משתתף/ת…" enterkeyhint="done"><button class="btn sec" id="addBtn">הוספה</button></div>
     <div class="sum" id="sum"></div>
   </section>
 </main>
@@ -326,21 +388,59 @@ textarea.paste:focus{border-color:var(--blue);background:#fff}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const coll=new Intl.Collator('he',{sensitivity:'base',numeric:true});
-const KEY='eval-po-v1';
 const ICON_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20a6.5 6.5 0 0 1 11-4.7M16 16l5 5M21 16l-5 5"/></svg>';
 const LOGO_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M8.5 12.5l2.3 2.3 4.7-4.8"/></svg>';
+const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/></svg>';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const uid=()=>Math.random().toString(36).slice(2,10);
+const fDate=d=>{if(!d)return'';const [y,m,dd]=d.split('-');return `${+dd}.${+m}.${y}`};
+const fDateS=d=>{if(!d)return'';const [y,m,dd]=d.split('-');return `${+dd}.${+m}`};
+const fDay=d=>d?new Date(d+'T12:00').toLocaleDateString('he-IL',{weekday:'long'}):'';
+const fmtAvg=v=>v==null?'—':(Math.round(v*10)/10).toString();
+const initial=n=>(n.trim()[0]||'?');
+const byName=(a,b)=>coll.compare(a.name,b.name);
 
-const DBKEY='avarti-db-v1';
-let DB={evals:[],lastPass:60};
-try{const v=JSON.parse(localStorage.getItem(DBKEY)||'null');if(v&&Array.isArray(v.evals))DB=v;
-  else{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&Array.isArray(o.students)&&o.students.length){DB.evals.push({id:uid(),title:o.title||'',date:o.date||today(),pass:o.pass??60,students:o.students,created:Date.now(),updated:Date.now()})}}}catch(e){}
-let S=null;            // the open group (an object inside DB.evals)
-let D=null;            // draft settings for a new group, before it has names
-const PASS=()=>Number(S.pass)||0;
-const isFail=s=>!s.absent&&s.grade!==''&&+s.grade<PASS();
-const save=()=>{if(S)S.updated=Date.now();try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}};
+/* ---------- data ----------
+   DB.groups[] = {id,name,pass,people:[{id,name}],sessions:[{id,date,label,created,marks:{pid:{grade,note,absent}}}],created,updated} */
+const DBKEY='avarti-db-v2';
+let DB={groups:[],lastPass:60};
+try{
+  const v=JSON.parse(localStorage.getItem(DBKEY)||'null');
+  if(v&&Array.isArray(v.groups))DB=v;
+  else{ // migrate older versions: each old evaluation becomes a group with one grading list
+    const old=JSON.parse(localStorage.getItem('avarti-db-v1')||'null');
+    let evals=old&&Array.isArray(old.evals)?old.evals:[];
+    if(!evals.length){const o=JSON.parse(localStorage.getItem('eval-po-v1')||'null');if(o&&Array.isArray(o.students)&&o.students.length)evals=[{id:uid(),title:o.title,date:o.date,pass:o.pass,students:o.students,created:Date.now()}]}
+    evals.forEach(e=>{const marks={};e.students.forEach(s=>marks[s.id]={grade:s.grade||'',note:s.note||'',absent:!!s.absent});
+      DB.groups.push({id:uid(),name:e.title||'קבוצה',pass:e.pass??60,people:e.students.map(s=>({id:s.id,name:s.name})),
+        sessions:[{id:uid(),date:e.date||today(),label:'',created:e.created||Date.now(),marks}],created:e.created||Date.now(),updated:Date.now()})});
+    if(old&&old.lastPass!=null)DB.lastPass=old.lastPass;
+  }
+}catch(e){}
+let G=null,X=null,D=null;   // open group, open grading list (session), draft for a new group
+const save=()=>{if(G)G.updated=Date.now();try{localStorage.setItem(DBKEY,JSON.stringify(DB))}catch(e){}};
+const PASS=()=>Number(G&&G.pass)||0;
+const EMPTY={grade:'',note:'',absent:false};
+const mk=(x,p)=>(x.marks[p.id]||EMPTY);
+const setMk=(x,p,k,v)=>{(x.marks[p.id]||(x.marks[p.id]={grade:'',note:'',absent:false}))[k]=v};
+const P=id=>G.people.find(p=>p.id===id);
+const sessSorted=g=>[...g.sessions].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.created-b.created);
+function sessName(x,g=G){
+  if(x.label&&x.label.trim())return x.label.trim();
+  const same=sessSorted(g).filter(s=>s.date===x.date);
+  return same.length>1?'הדרכה '+(same.indexOf(x)+1):'הדרכה';
+}
+function sStats(x,g=G){
+  const pass=Number(g.pass)||0,pr=g.people.filter(p=>!mk(x,p).absent),gr=pr.map(p=>mk(x,p).grade).filter(v=>v!=='').map(Number);
+  return {total:g.people.length,present:pr.length,graded:gr.length,absent:g.people.length-pr.length,left:pr.length-gr.length,
+    avg:gr.length?gr.reduce((a,b)=>a+b,0)/gr.length:null,max:gr.length?Math.max(...gr):null,min:gr.length?Math.min(...gr):null,
+    pass:gr.filter(v=>v>=pass).length,fail:gr.filter(v=>v<pass).length};
+}
+function pStats(p,g=G){
+  const ss=sessSorted(g),gr=[],abs=[];
+  ss.forEach(x=>{const m=mk(x,p);if(m.absent)abs.push(x);else if(m.grade!=='')gr.push(+m.grade)});
+  return {n:gr.length,abs:abs.length,avg:gr.length?gr.reduce((a,b)=>a+b,0)/gr.length:null,fails:gr.filter(v=>v<(Number(g.pass)||0)).length};
+}
 
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2200)}
 function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('sheet').classList.add('on');$('back').classList.add('on')}
@@ -348,16 +448,15 @@ function closeSheet(){$('sheet').classList.remove('on');$('back').classList.remo
 $('back').onclick=closeSheet;
 
 /* ---------- views ---------- */
-let curView='vHome';
+let curView='vHome',deferredPrompt=null;
 function show(v){
   curView=v;
-  ['vHome','vStart','vReview','vList'].forEach(x=>$(x).classList.toggle('hide',x!==v));
-  const L=v==='vList',H=v==='vHome';
-  ['camBtn2','menuBtn','bbar'].forEach(x=>$(x).classList.toggle('hide',!L));
-  $('backBtn').classList.toggle('hide',H);
-  $('shareBtn').classList.toggle('hide',!H);
-  if(!H)$('instBtn').classList.add('hide');else if(deferredPrompt)$('instBtn').classList.remove('hide');
-  $('hSub').textContent=L?(S.title||'קבוצה ללא שם'):v==='vHome'?'ציונים והערות':'קבוצה חדשה';
+  ['vHome','vStart','vReview','vGroup','vSess'].forEach(x=>$(x).classList.toggle('hide',x!==v));
+  const H=v==='vHome',GS=v==='vGroup'||v==='vSess';
+  $('camBtn2').classList.toggle('hide',!GS);$('menuBtn').classList.toggle('hide',!GS);$('bbar').classList.toggle('hide',!GS);
+  $('backBtn').classList.toggle('hide',H);$('shareBtn').classList.toggle('hide',!H);
+  $('instBtn').classList.toggle('hide',!(H&&deferredPrompt));
+  $('hSub').textContent=v==='vSess'?`${G.name} · ${sessName(X)}`:v==='vGroup'?G.name:H?'ציונים והערות':v==='vStart'&&!G?'קבוצה חדשה':(G?G.name:'');
   window.scrollTo(0,0);
 }
 
@@ -382,10 +481,10 @@ function clean(line){
   t=w.slice(0,4).join(' ').replace(/^[-'׳]+|[-'׳]+$/g,'');
   return t.length>=2&&t.length<=32?t:'';
 }
-let review={imgs:[],rows:[]};
+let review={imgs:[],rows:[]},retView='vGroup';
 async function ocrFiles(files){
   if(!files||!files.length)return;
-  show('vStart');
+  showStart();
   try{
     setStatus('טוען מנוע זיהוי טקסט…',0);
     await loadTess();
@@ -401,14 +500,12 @@ async function ocrFiles(files){
     }
     setStatus('');renderReview();show('vReview');
   }catch(e){console.error(e);setStatus('');
-    $('ocrStatus').innerHTML='לא הצלחתי לטעון את מנוע הזיהוי (צריך חיבור לאינטרנט בפעם הראשונה).<br>אפשר להקליד או להדביק את השמות.';
-    show('vStart')}
+    $('ocrStatus').innerHTML='לא הצלחתי לטעון את מנוע הזיהוי (צריך חיבור לאינטרנט בפעם הראשונה).<br>אפשר להקליד או להדביק את השמות.'}
 }
 function renderReview(){
-  const on=review.rows.filter(r=>r.on).length;
-  $('rvCount').textContent=`${on} שמות`;
+  $('rvCount').textContent=`${review.rows.filter(r=>r.on).length} שמות`;
   $('rvImgs').innerHTML=review.imgs.map(u=>`<img src="${u}">`).join('');
-  $('rvList').innerHTML=review.rows.length?review.rows.map((r,i)=>`<div class="rvl ${r.on?'':'no'}" data-i="${i}"><button class="ck" data-t="${i}" aria-label="בחירה"></button><input type="text" value="${esc(r.name)}" data-e="${i}">${r.low?'<span class="cf">●</span>':''}</div>`).join('')
+  $('rvList').innerHTML=review.rows.length?review.rows.map((r,i)=>`<div class="rvl ${r.on?'':'no'}"><button class="ck" data-t="${i}" aria-label="בחירה"></button><input type="text" value="${esc(r.name)}" data-e="${i}">${r.low?'<span class="cf">●</span>':''}</div>`).join('')
     :'<div class="rvl" style="color:var(--mute);font-size:14px;justify-content:center">לא זוהו שמות — אפשר להוסיף ידנית או לצלם שוב קרוב וישר יותר</div>';
 }
 $('rvList').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const r=review.rows[+b.dataset.t];r.on=!r.on;renderReview()});
@@ -416,89 +513,182 @@ $('rvList').addEventListener('input',e=>{const i=e.target.dataset.e;if(i!=null)r
 function rvAdd(){const v=$('rvAdd').value.trim();if(!v)return;review.rows.push({name:v,on:true});$('rvAdd').value='';renderReview()}
 $('rvAddBtn').onclick=rvAdd;$('rvAdd').onkeydown=e=>{if(e.key==='Enter')rvAdd()};
 $('rvMore').onclick=()=>$('fCam').click();
-$('rvCancel').onclick=()=>{review={imgs:[],rows:[]};show(S?'vList':'vStart')};
+function cancelReview(){review={imgs:[],rows:[]};if(G)backTo(retView);else showStart()}
+$('rvCancel').onclick=cancelReview;
 $('rvOk').onclick=()=>{
   const names=review.rows.filter(r=>r.on).map(r=>r.name.trim()).filter(Boolean);
   if(!names.length){toast('לא נבחרו שמות');return}
-  addNames(names);review={imgs:[],rows:[]};
+  review={imgs:[],rows:[]};addNames(names);
 };
+/* add names: to a new group (creates it with a first grading list) or to the open group */
 function addNames(names){
-  if(!S){S={id:uid(),title:D.title.trim(),date:D.date||today(),pass:D.pass,students:[],created:Date.now(),updated:Date.now()};DB.evals.push(S);DB.lastPass=D.pass;D=null}
-  const have=new Set(S.students.map(s=>s.name));
-  names.forEach(n=>{if(!have.has(n)){have.add(n);S.students.push({id:uid(),name:n,grade:'',note:'',absent:false})}});
-  save();renderList();show('vList');
+  if(!G){
+    G={id:uid(),name:(D.title||'').trim()||'קבוצה ללא שם',pass:D.pass,people:[],sessions:[],created:Date.now(),updated:Date.now()};
+    DB.groups.push(G);DB.lastPass=D.pass;D=null;
+    const have=new Set();names.forEach(n=>{if(!have.has(n)){have.add(n);G.people.push({id:uid(),name:n})}});
+    X=newSession(false);save();renderSess();show('vSess');return;
+  }
+  const have=new Set(G.people.map(p=>p.name));let n=0;
+  names.forEach(nm=>{if(!have.has(nm)){have.add(nm);G.people.push({id:uid(),name:nm});n++}});
+  save();toast(n?`נוספו ${n} משתתפים`:'כל השמות כבר בקבוצה');backTo(retView);
 }
+function backTo(v){if(v==='vSess'&&X){renderSess();show('vSess')}else{renderGroup();show('vGroup')}}
 
-/* ---------- start buttons ---------- */
+/* ---------- new group screen ---------- */
+function showStart(){
+  const existing=!!G;
+  $('vStart').querySelector('.metacard').classList.toggle('hide',existing);
+  $('startH').textContent=existing?`הוספת שמות ל${G.name}`:'צלמו את דף הנוכחות';
+  $('copyBtn').classList.toggle('hide',existing);
+  show('vStart');
+}
+function newGroup(){G=null;X=null;D={title:'',pass:DB.lastPass??60};$('dTitle').value='';$('passStart').value=D.pass;$('ocrStatus').innerHTML='';showStart()}
+$('dTitle').oninput=e=>D.title=e.target.value;
+$('passStart').onchange=e=>{const n=Number(e.target.value);if(e.target.value===''||!(n>=0&&n<=100)){e.target.value=D.pass;return}D.pass=Math.round(n)};
 $('capBtn').onclick=()=>$('fCam').click();
 $('galBtn').onclick=()=>$('fGal').click();
-$('camBtn2').onclick=()=>$('fCam').click();
+$('camBtn2').onclick=()=>{retView=curView;$('fCam').click()};
 $('fCam').onchange=e=>{const f=[...e.target.files];e.target.value='';ocrFiles(f)};
 $('fGal').onchange=e=>{const f=[...e.target.files];e.target.value='';ocrFiles(f)};
-$('copyBtn').onclick=()=>{
-  const ev=sortedEvals().filter(e=>e!==S&&e.students.length);
-  if(!ev.length){toast('אין עדיין קבוצות קודמות');return}
-  openSheet(`<h2>שמות מקבוצה קיימת</h2><div class="metacard">${ev.map(e=>`<button class="pick" data-id="${e.id}"><span>${esc(e.title||'קבוצה ללא שם')}</span><small>${fDate(e.date)} · ${e.students.length} שמות</small></button>`).join('')}</div><p style="font-size:12px;color:var(--mute);text-align:center">רק השמות מועתקים — בלי ציונים והערות</p>`);
-  $('sheet').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{const e=DB.evals.find(x=>x.id===b.dataset.id);closeSheet();addNames(e.students.map(x=>x.name))});
-};
-$('typeBtn').onclick=()=>{
+function typeNames(){
   openSheet(`<h2>הקלדה / הדבקת שמות</h2><textarea class="paste" id="pasteT" placeholder="שם אחד בכל שורה"></textarea><div class="acts"><button class="btn sec" id="pX">ביטול</button><button class="btn pri" id="pOk">הוספה</button></div>`);
   $('pX').onclick=closeSheet;
   $('pOk').onclick=()=>{const n=$('pasteT').value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);closeSheet();if(n.length)addNames(n)};
   setTimeout(()=>$('pasteT').focus(),300);
+}
+$('typeBtn').onclick=typeNames;
+$('copyBtn').onclick=()=>{
+  const gs=DB.groups.filter(g=>g.people.length);
+  if(!gs.length){toast('אין עדיין קבוצות קודמות');return}
+  openSheet(`<h2>שמות מקבוצה קיימת</h2><div class="metacard">${gs.map(g=>`<button class="pick" data-id="${g.id}"><span>${esc(g.name)}</span><small>${g.people.length} שמות</small></button>`).join('')}</div>`);
+  $('sheet').querySelectorAll('.pick').forEach(b=>b.onclick=()=>{const g=DB.groups.find(x=>x.id===b.dataset.id);closeSheet();addNames(g.people.map(p=>p.name))});
 };
 
-/* ---------- list ---------- */
-const initial=n=>(n.trim()[0]||'?');
-const isGraded=s=>!s.absent&&s.grade!=='';
+/* ---------- home: groups ---------- */
+function renderHome(){
+  const gs=[...DB.groups].sort((a,b)=>b.updated-a.updated);
+  $('gCount').textContent=gs.length?gs.length+' קבוצות':'';
+  $('gList').innerHTML=gs.length?gs.map(g=>{
+    const ss=sessSorted(g),last=ss[ss.length-1],d=last&&last.date?new Date(last.date+'T12:00'):null;
+    const all=[];ss.forEach(x=>g.people.forEach(p=>{const m=mk(x,p);if(!m.absent&&m.grade!=='')all.push(+m.grade)}));
+    const avg=all.length?all.reduce((a,b)=>a+b,0)/all.length:null;
+    return `<div class="gc" data-id="${g.id}"><div class="dt"><b>${d?d.getDate():'—'}</b><span>${d?d.toLocaleDateString('he-IL',{month:'short'}):''}</span></div>
+      <div class="in"><div class="t">${esc(g.name)}</div><div class="c">${g.people.length} משתתפים · ${ss.length} רשימות ציונים${avg!=null?` · ממוצע ${fmtAvg(avg)}`:''}</div></div>
+      <button class="del" data-del="1" aria-label="מחיקת קבוצה">${TRASH}</button></div>`}).join('')
+    :'<div class="status" style="padding:30px 0">עוד אין קבוצות — לחצו על "קבוצה חדשה"</div>';
+}
+$('gList').addEventListener('click',e=>{
+  const card=e.target.closest('.gc');if(!card)return;const g=DB.groups.find(x=>x.id===card.dataset.id);
+  if(e.target.closest('[data-del]')){if(!confirm(`למחוק את הקבוצה "${g.name}" עם כל רשימות הציונים?`))return;DB.groups=DB.groups.filter(x=>x!==g);save();renderHome();toast('הקבוצה נמחקה');return}
+  G=g;X=null;renderGroup();show('vGroup');
+});
+function goHome(){G=null;X=null;D=null;review={imgs:[],rows:[]};$('ocrStatus').innerHTML='';renderHome();show('vHome')}
+$('newBtn').onclick=newGroup;
+$('brand').onclick=()=>{if(curView!=='vHome')goHome()};
+$('backBtn').onclick=()=>{
+  if(curView==='vReview')return cancelReview();
+  if(curView==='vSess'){X=null;renderGroup();show('vGroup');return}
+  if(curView==='vStart'&&G){backTo(retView);return}
+  goHome();
+};
+
+/* ---------- group view ---------- */
+function newSession(open=true){
+  const x={id:uid(),date:today(),label:'',created:Date.now(),marks:{}};G.sessions.push(x);
+  if(open){X=x;save();renderSess();show('vSess');toast(G.sessions.filter(s=>s.date===x.date).length>1?'רשימה נוספת להיום':'רשימת ציונים חדשה')}
+  return x;
+}
+$('newSessBtn').onclick=()=>newSession(true);
+function renderGroup(){
+  $('gName').value=G.name;$('gPass').value=G.pass;
+  const ss=sessSorted(G).reverse();
+  $('sCount').textContent=ss.length?ss.length+' רשימות':'';
+  let h='',lastD=null;
+  ss.forEach(x=>{
+    if(x.date!==lastD){lastD=x.date;h+=`<div class="dayh">${fDay(x.date)} · ${fDate(x.date)}</div>`}
+    const t=sStats(x);
+    h+=`<div class="gc" data-sid="${x.id}"><div class="dt"><b>${x.date?+x.date.slice(8):'—'}</b><span>${x.date?new Date(x.date+'T12:00').toLocaleDateString('he-IL',{month:'short'}):''}</span></div>
+      <div class="in"><div class="t">${esc(sessName(x))}</div><div class="c">נבחנו ${t.graded}/${t.present}${t.avg!=null?` · ממוצע ${fmtAvg(t.avg)}`:''}${t.fail?` · <span class="r">${t.fail} לא עברו</span>`:''}${t.absent?` · ${t.absent} נעדרו`:''}</div>
+      <div class="mb"><i style="width:${t.present?t.graded/t.present*100:0}%"></i></div></div>
+      <button class="del" data-del="1" aria-label="מחיקת רשימה">${TRASH}</button></div>`;
+  });
+  $('sList').innerHTML=h||'<div class="status">עוד אין רשימות ציונים</div>';
+  const ppl=[...G.people].sort(byName);
+  $('pCount').textContent=ppl.length+' משתתפים';
+  $('pList').innerHTML=ppl.length?ppl.map(p=>{const s=pStats(p);
+    return `<button class="pl" data-pid="${p.id}"><span class="av">${esc(initial(p.name))}</span><span class="n">${esc(p.name)}<br><span class="s">${s.n} ציונים${s.abs?` · ${s.abs} היעדרויות`:''}</span></span><span class="g ${s.avg==null?'e':s.avg<PASS()?'r':''}">${s.avg==null?'—':fmtAvg(s.avg)}</span></button>`}).join('')
+    :'<div class="pl" style="color:var(--mute);justify-content:center">אין משתתפים</div>';
+  renderGroupBar();
+}
+function renderGroupBar(){
+  const all=[];G.sessions.forEach(x=>G.people.forEach(p=>{const m=mk(x,p);if(!m.absent&&m.grade!=='')all.push(+m.grade)}));
+  $('bTxt').textContent=`${G.sessions.length} רשימות · ${G.people.length} משתתפים`;
+  $('bAvg').textContent=all.length?`ממוצע ${fmtAvg(all.reduce((a,b)=>a+b,0)/all.length)}`:'';
+  $('bFill').style.width='0%';
+}
+$('sList').addEventListener('click',e=>{
+  const c=e.target.closest('.gc');if(!c)return;const x=G.sessions.find(s=>s.id===c.dataset.sid);
+  if(e.target.closest('[data-del]')){if(!confirm(`למחוק את "${sessName(x)}" מ־${fDate(x.date)} עם הציונים שלה?`))return;G.sessions=G.sessions.filter(s=>s!==x);save();renderGroup();return}
+  X=x;renderSess();show('vSess');
+});
+$('pList').addEventListener('click',e=>{const b=e.target.closest('[data-pid]');if(b)personSheet(P(b.dataset.pid))});
+$('gName').oninput=e=>{G.name=e.target.value;$('hSub').textContent=G.name;save()};
+function setPass(el){const v=el.value.trim(),n=Number(v);if(v===''||!(n>=0&&n<=100)){el.value=G.pass;return}G.pass=Math.round(n);DB.lastPass=G.pass;save();if(curView==='vGroup')renderGroup()}
+$('gPass').onchange=e=>setPass(e.target);
+function addPerson(inp){const v=inp.value.trim();if(!v)return null;inp.value='';const p={id:uid(),name:v};G.people.push(p);save();return p}
+$('gAddBtn').onclick=()=>{if(addPerson($('gAdd')))renderGroup()};$('gAdd').onkeydown=e=>{if(e.key==='Enter'&&addPerson($('gAdd')))renderGroup()};
+
+function personSheet(p){
+  const s=pStats(p),ss=sessSorted(G);
+  openSheet(`<h2>${esc(p.name)}</h2>
+    <div class="prs"><div class="${s.avg!=null&&s.avg<PASS()?'red':''}"><b>${fmtAvg(s.avg)}</b><span>ממוצע</span></div><div><b>${s.n}</b><span>ציונים</span></div><div><b>${s.abs}</b><span>היעדרויות</span></div></div>
+    <div class="plist">${ss.length?ss.map(x=>{const m=mk(x,p);return `<div class="sl"><div class="d"><b>${esc(sessName(x))} · ${fDateS(x.date)}</b>${m.note?`<span>${esc(m.note)}</span>`:''}</div>${m.absent?'<span class="g o">לא נכח/ה</span>':m.grade===''?'<span class="g o">—</span>':`<span class="g ${+m.grade<PASS()?'r':''}">${esc(m.grade)}</span>`}</div>`}).join(''):'<div class="sl"><div class="d"><span>אין עדיין רשימות ציונים</span></div></div>'}</div>
+    <div class="acts"><button class="btn pri" id="psPdf">PDF של ${esc(p.name.split(' ')[0])}</button></div>
+    <div class="acts"><button class="btn sec" id="psRen">שינוי שם</button><button class="btn dan" id="psDel">הסרה מהקבוצה</button></div>`);
+  $('psPdf').onclick=()=>{closeSheet();makePdf({mode:'person',pid:p.id})};
+  $('psRen').onclick=()=>{const v=prompt('שם חדש',p.name);if(v&&v.trim()){p.name=v.trim();save();closeSheet();curView==='vSess'?renderSess():renderGroup()}};
+  $('psDel').onclick=()=>{if(!confirm(`להסיר את ${p.name} מהקבוצה ומכל רשימות הציונים?`))return;G.people=G.people.filter(x=>x!==p);G.sessions.forEach(x=>delete x.marks[p.id]);save();closeSheet();curView==='vSess'?renderSess():renderGroup()};
+}
+
+/* ---------- grading list (session) ---------- */
+const isFail=(p)=>{const m=mk(X,p);return !m.absent&&m.grade!==''&&+m.grade<PASS()};
 function ordered(){
-  const a=S.students;
-  const by=(x,y)=>coll.compare(x.name,y.name);
+  const a=G.people;
   return {
-    pend:a.filter(s=>!s.absent&&s.grade==='').sort(by),
-    done:a.filter(s=>isGraded(s)&&!isFail(s)).sort(by),
-    fail:a.filter(isFail).sort(by),
-    off:a.filter(s=>s.absent).sort(by)
+    pend:a.filter(p=>{const m=mk(X,p);return !m.absent&&m.grade===''}).sort(byName),
+    done:a.filter(p=>{const m=mk(X,p);return !m.absent&&m.grade!==''&&!isFail(p)}).sort(byName),
+    fail:a.filter(isFail).sort(byName),
+    off:a.filter(p=>mk(X,p).absent).sort(byName)
   };
 }
-function stats(){
-  const present=S.students.filter(s=>!s.absent),g=present.filter(s=>s.grade!=='').map(s=>+s.grade);
-  const avg=g.length?g.reduce((a,b)=>a+b,0)/g.length:null;
-  return {total:S.students.length,present:present.length,graded:g.length,absent:S.students.length-present.length,
-    pass:g.filter(v=>v>=PASS()).length,fail:g.filter(v=>v<PASS()).length,
-    avg,max:g.length?Math.max(...g):null,min:g.length?Math.min(...g):null,left:present.length-g.length};
-}
-const fmtAvg=v=>v==null?'—':(Math.round(v*10)/10).toString();
-
-function rowHTML(s){
-  const cls=s.absent?'off':isFail(s)?'fail':s.grade!==''?'done':'';
-  return `<div class="st ${cls}" data-id="${s.id}">
-    <div class="av">${esc(initial(s.name))}</div>
-    <div class="mid"><button class="nm" data-act="edit">${esc(s.name)}</button>
-      ${s.absent?'':`<textarea rows="1" placeholder="הערה…" data-f="note">${esc(s.note)}</textarea>`}</div>
-    ${s.absent?'':`<div class="gr"><input type="number" inputmode="numeric" enterkeyhint="next" min="0" max="100" placeholder="—" value="${esc(s.grade)}" data-f="grade" aria-label="ציון ${esc(s.name)}"><small>${isFail(s)?'לא עבר/ה':'ציון'}</small></div>`}
-    <button class="ab" data-act="abs" aria-label="${s.absent?'סימון כנוכח':'סימון כלא נוכח'}">${s.absent?'החזרה':ICON_OFF}</button>
+function rowHTML(p){
+  const m=mk(X,p),cls=m.absent?'off':isFail(p)?'fail':m.grade!==''?'done':'';
+  return `<div class="st ${cls}" data-id="${p.id}">
+    <div class="av">${esc(initial(p.name))}</div>
+    <div class="mid"><button class="nm" data-act="edit">${esc(p.name)}</button>
+      ${m.absent?'':`<textarea rows="1" placeholder="הערה…" data-f="note">${esc(m.note)}</textarea>`}</div>
+    ${m.absent?'':`<div class="gr"><input type="number" inputmode="numeric" enterkeyhint="next" min="0" max="100" placeholder="—" value="${esc(m.grade)}" data-f="grade" aria-label="ציון ${esc(p.name)}"><small>${isFail(p)?'לא עבר/ה':'ציון'}</small></div>`}
+    <button class="ab" data-act="abs" aria-label="${m.absent?'סימון כנוכח':'סימון כלא נוכח'}">${m.absent?'החזרה':ICON_OFF}</button>
   </div>`;
 }
-function renderList(flashId){
-  $('mTitle').value=S.title||'';$('mPass').value=S.pass;$('mDate').value=S.date||today();
-  // FLIP: remember positions
+function renderSess(flashId){
+  $('xLabel').value=X.label||'';$('xLabel').placeholder=sessName(X)==='הדרכה'?'למשל: הדרכת בוקר':sessName(X);$('xDate').value=X.date||today();
   const before={};document.querySelectorAll('#list .st').forEach(el=>before[el.dataset.id]=el.getBoundingClientRect().top);
   const o=ordered();let h='';
   if(o.pend.length)h+=`<div class="grp"><b>ממתינים לציון</b> ${o.pend.length}</div><div class="list">${o.pend.map(rowHTML).join('')}</div>`;
   if(o.done.length)h+=`<div class="grp g"><b>עברו</b> ${o.done.length}</div><div class="list">${o.done.map(rowHTML).join('')}</div>`;
   if(o.fail.length)h+=`<div class="grp f"><b>לא עברו (מתחת ל־${PASS()})</b> ${o.fail.length}</div><div class="list">${o.fail.map(rowHTML).join('')}</div>`;
   if(o.off.length)h+=`<div class="grp a"><b>לא נוכחים</b> ${o.off.length}</div><div class="list">${o.off.map(rowHTML).join('')}</div>`;
-  if(!h)h='<div class="status" style="padding:30px 0">הרשימה ריקה — הוסיפו שמות או צלמו דף נוכחות</div>';
+  if(!h)h='<div class="status" style="padding:30px 0">אין משתתפים — הוסיפו שמות</div>';
   $('list').innerHTML=h;
   document.querySelectorAll('#list textarea').forEach(fit);
-  document.querySelectorAll('#list .st').forEach(el=>{const b=before[el.dataset.id];if(b==null)return;const d=b-el.getBoundingClientRect().top;
-    if(Math.abs(d)>2){el.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})}});
-  if(flashId){const el=document.querySelector(`.st[data-id="${flashId}"]`);if(el){el.classList.add('flash');}}
+  if(flashId)document.querySelectorAll('#list .st').forEach(el=>{const b=before[el.dataset.id];if(b==null)return;const d=b-el.getBoundingClientRect().top;
+    if(Math.abs(d)>2)el.animate([{transform:`translateY(${d}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})});
+  if(flashId){const el=document.querySelector(`.st[data-id="${flashId}"]`);if(el)el.classList.add('flash')}
   renderStats();
 }
 function renderStats(){
-  const t=stats();
+  const t=sStats(X);
   $('bTxt').textContent=`נבחנו ${t.graded} מתוך ${t.present}`;
   $('bAvg').textContent=t.avg!=null?`ממוצע ${fmtAvg(t.avg)}`:'';
   $('bFill').style.width=(t.present?t.graded/t.present*100:0)+'%';
@@ -509,138 +699,166 @@ function renderStats(){
     <div class="sumg two"><div><b style="color:var(--ok)">${t.pass}</b><span>עברו (${PASS()}+)</span></div><div class="red"><b>${t.fail}</b><span>לא עברו</span></div></div>
     <div class="sumx"><span>${t.left?`עוד ${t.left} ממתינים לציון`:t.present?'כל הנוכחים קיבלו ציון ✓':''}</span><span>${t.max!=null?`גבוה ${t.max} · נמוך ${t.min}`:''}</span></div>
     <button class="btn pri full" id="pdfBtn2">שליחת PDF</button>`;
-  $('pdfBtn2').onclick=makePdf;
+  $('pdfBtn2').onclick=()=>exportSheet();
 }
 function fit(t){t.style.height='auto';t.style.height=Math.max(32,t.scrollHeight)+'px'}
-const S_=id=>S.students.find(s=>s.id===id);
-
 $('list').addEventListener('input',e=>{
-  const row=e.target.closest('.st');if(!row)return;const s=S_(row.dataset.id);
-  if(e.target.dataset.f==='note'){s.note=e.target.value;fit(e.target);save()}
+  const row=e.target.closest('.st');if(!row)return;
+  if(e.target.dataset.f==='note'){setMk(X,P(row.dataset.id),'note',e.target.value);fit(e.target);save()}
 });
 function commitGrade(inp,goNext){
-  const row=inp.closest('.st'),s=S_(row.dataset.id);let v=inp.value.trim();
-  if(v!==''){const n=Number(v);if(!Number.isFinite(n)||n<0||n>100){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');toast('ציון בין 0 ל־100');inp.value=s.grade;return}v=String(Math.round(n))}
-  if(v===s.grade){if(goNext)focusNext();return}
-  const wasPending=s.grade==='';s.grade=v;save();
-  renderList(s.id);
-  if(goNext||wasPending)focusNext(goNext);
+  const p=P(inp.closest('.st').dataset.id),m=mk(X,p);let v=inp.value.trim();
+  if(v!==''){const n=Number(v);if(!Number.isFinite(n)||n<0||n>100){inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');toast('ציון בין 0 ל־100');inp.value=m.grade;return}v=String(Math.round(n))}
+  if(v===m.grade){if(goNext)focusNext();return}
+  setMk(X,p,'grade',v);save();renderSess(p.id);
+  if(goNext)focusNext();
 }
-function focusNext(force){
-  const first=document.querySelector('#list .st:not(.done):not(.off) input[data-f="grade"]');
-  if(first&&force){first.focus({preventScroll:true});first.closest('.st').scrollIntoView({block:'center',behavior:'smooth'})}
+function focusNext(){
+  const first=document.querySelector('#list .st:not(.done):not(.off):not(.fail) input[data-f="grade"]');
+  if(first){first.focus({preventScroll:true});first.closest('.st').scrollIntoView({block:'center',behavior:'smooth'})}
 }
 $('list').addEventListener('change',e=>{if(e.target.dataset.f==='grade')commitGrade(e.target,false)});
-$('list').addEventListener('keydown',e=>{if(e.target.dataset.f==='grade'&&e.key==='Enter'){e.preventDefault();const t=e.target;t.dataset.skip='1';commitGrade(t,true)}});
+$('list').addEventListener('keydown',e=>{if(e.target.dataset.f==='grade'&&e.key==='Enter'){e.preventDefault();commitGrade(e.target,true)}});
 $('list').addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b)return;const s=S_(b.closest('.st').dataset.id);
-  if(b.dataset.act==='abs'){s.absent=!s.absent;save();renderList(s.id);toast(s.absent?`${s.name} סומן/ה כלא נוכח/ת`:`${s.name} חזר/ה לרשימה`)}
-  if(b.dataset.act==='edit')editSheet(s);
+  const b=e.target.closest('[data-act]');if(!b)return;const p=P(b.closest('.st').dataset.id);
+  if(b.dataset.act==='abs'){const a=!mk(X,p).absent;setMk(X,p,'absent',a);save();renderSess(p.id);toast(a?`${p.name} סומן/ה כלא נוכח/ת`:`${p.name} חזר/ה לרשימה`)}
+  if(b.dataset.act==='edit')personSheet(p);
 });
-function editSheet(s){
-  openSheet(`<h2>עריכת שם</h2><div class="metacard"><div class="fr"><label>שם</label><input id="eN" value="${esc(s.name)}"></div></div>
-  <div class="acts"><button class="btn sec" id="eAbs">${s.absent?'סימון כנוכח/ת':'סימון כלא נוכח/ת'}</button><button class="btn pri" id="eOk">שמירה</button></div>
-  <button class="btn dan full" id="eDel">מחיקה מהרשימה</button>`);
-  $('eOk').onclick=()=>{const v=$('eN').value.trim();if(v){s.name=v;save();renderList(s.id)}closeSheet()};
-  $('eAbs').onclick=()=>{s.absent=!s.absent;save();closeSheet();renderList(s.id)};
-  $('eDel').onclick=()=>{if(!confirm(`למחוק את ${s.name}?`))return;S.students=S.students.filter(x=>x!==s);save();closeSheet();renderList()};
-}
-function addOne(){const v=$('addName').value.trim();if(!v)return;$('addName').value='';const s={id:uid(),name:v,grade:'',note:'',absent:false};S.students.push(s);save();renderList(s.id)}
+function addOne(){const p=addPerson($('addName'));if(p)renderSess(p.id)}
 $('addBtn').onclick=addOne;$('addName').onkeydown=e=>{if(e.key==='Enter')addOne()};
-$('mTitle').oninput=e=>{S.title=e.target.value;$('hSub').textContent=S.title||'קבוצה ללא שם';save()};
-$('mDate').onchange=e=>{S.date=e.target.value;save()};
-function setPass(v,el){const n=Number(v);if(v===''||!Number.isFinite(n)||n<0||n>100){el.value=S.pass;return}S.pass=Math.round(n);DB.lastPass=S.pass;save();renderList()}
-$('mPass').onchange=e=>setPass(e.target.value.trim(),e.target);
-$('passStart').onchange=e=>{const n=Number(e.target.value);if(e.target.value===''||!(n>=0&&n<=100)){e.target.value=D.pass;return}D.pass=Math.round(n)};
-$('dTitle').oninput=e=>D.title=e.target.value;
-$('dDate').onchange=e=>D.date=e.target.value;
+$('xLabel').oninput=e=>{X.label=e.target.value;$('hSub').textContent=`${G.name} · ${sessName(X)}`;save()};
+$('xDate').onchange=e=>{if(e.target.value){X.date=e.target.value;save()}};
+
+/* ---------- menu ---------- */
 $('menuBtn').onclick=()=>{
-  openSheet(`<h2>אפשרויות</h2>
-  <button class="btn sec full" id="oCam" style="margin-bottom:8px">צילום דף נוכחות נוסף</button>
-  <button class="btn sec full" id="oType" style="margin-bottom:8px">הקלדה / הדבקת שמות</button>
-  <button class="btn sec full" id="oGr" style="margin-bottom:8px">איפוס ציונים והערות (השמות נשארים)</button>
-  <button class="btn sec full" id="oDup" style="margin-bottom:8px">קבוצה חדשה עם אותם שמות</button>
-  <button class="btn dan full" id="oNew">מחיקת הקבוצה</button>`);
-  $('oCam').onclick=()=>{closeSheet();$('fCam').click()};
-  $('oType').onclick=()=>{closeSheet();setTimeout(()=>$('typeBtn').click(),280)};
-  $('oGr').onclick=()=>{if(!confirm('לאפס את כל הציונים וההערות?'))return;S.students.forEach(s=>{s.grade='';s.note='';s.absent=false});save();closeSheet();renderList()};
-  $('oDup').onclick=()=>{const c={id:uid(),title:S.title,date:today(),pass:S.pass,students:S.students.map(x=>({id:uid(),name:x.name,grade:'',note:'',absent:false})),created:Date.now(),updated:Date.now()};DB.evals.push(c);S=c;save();closeSheet();renderList();show('vList');toast('נוצרה קבוצה חדשה עם אותם שמות')};
-  $('oNew').onclick=()=>{if(!confirm(`למחוק את הקבוצה "${S.title||'ללא שם'}" עם כל הציונים?`))return;DB.evals=DB.evals.filter(e=>e!==S);S=null;save();closeSheet();goHome()};
+  const S=curView==='vSess';
+  openSheet(`<h2>${S?esc(sessName(X)):esc(G.name)}</h2>
+  <button class="btn sec full" id="oCam" style="margin-bottom:8px">הוספת שמות מצילום</button>
+  <button class="btn sec full" id="oType" style="margin-bottom:8px">הוספת שמות בהקלדה</button>
+  ${S?`<button class="btn sec full" id="oNewS" style="margin-bottom:8px">רשימת ציונים נוספת</button>
+  <button class="btn sec full" id="oGr" style="margin-bottom:8px">איפוס הציונים ברשימה הזו</button>
+  <button class="btn dan full" id="oDelS">מחיקת הרשימה הזו</button>`:`<button class="btn dan full" id="oDelG">מחיקת הקבוצה</button>`}`);
+  $('oCam').onclick=()=>{closeSheet();retView=curView;$('fCam').click()};
+  $('oType').onclick=()=>{closeSheet();retView=curView;setTimeout(typeNames,280)};
+  if(S){
+    $('oNewS').onclick=()=>{closeSheet();newSession(true)};
+    $('oGr').onclick=()=>{if(!confirm('לאפס את הציונים וההערות ברשימה הזו?'))return;X.marks={};save();closeSheet();renderSess()};
+    $('oDelS').onclick=()=>{if(!confirm(`למחוק את "${sessName(X)}"?`))return;G.sessions=G.sessions.filter(s=>s!==X);X=null;save();closeSheet();renderGroup();show('vGroup')};
+  }else $('oDelG').onclick=()=>{if(!confirm(`למחוק את הקבוצה "${G.name}" עם כל רשימות הציונים?`))return;DB.groups=DB.groups.filter(g=>g!==G);save();closeSheet();goHome()};
 };
 
+/* ---------- export sheet ---------- */
+function exportSheet(){
+  const ss=sessSorted(G),dates=[...new Set(ss.map(x=>x.date))].reverse();
+  if(!ss.length){toast('אין עדיין רשימות ציונים');return}
+  const o={mode:X?'sess':'course',sid:X?X.id:'',date:X?X.date:dates[0],pid:[...G.people].sort(byName)[0]?.id||'',detail:true};
+  const chip=(v,l)=>`<button class="gchip ${o.mode===v?'on':''}" data-m="${v}">${l}</button>`;
+  const draw=()=>{
+    openSheet(`<h2>PDF</h2>
+    <div class="seg">${X?chip('sess','הרשימה הזו'):''}${chip('day','יום')}${chip('course','כל הקורס')}${chip('person','משתתף/ת')}</div>
+    ${o.mode==='day'?`<select class="sel" id="exD">${dates.map(d=>`<option value="${d}" ${d===o.date?'selected':''}>${fDay(d)} ${fDate(d)} · ${ss.filter(x=>x.date===d).length} רשימות</option>`).join('')}</select>`:''}
+    ${o.mode==='person'?`<select class="sel" id="exP">${[...G.people].sort(byName).map(p=>`<option value="${p.id}" ${p.id===o.pid?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}
+    ${o.mode==='course'?`<label class="ckrow"><input type="checkbox" id="exDet" ${o.detail?'checked':''}>כולל דף מפורט (ציונים והערות) לכל הדרכה</label>`:''}
+    <div class="tip">${o.mode==='sess'?`${esc(sessName(X))} · ${fDate(X.date)}: ציונים, הערות וסיכום.`:o.mode==='day'?'טבלת השוואה של כל הרשימות באותו יום, ואחריה דף מפורט לכל רשימה.':o.mode==='course'?`טבלת סיכום של כל ${ss.length} הרשימות עם ממוצע לכל משתתף/ת.`:'כל הציונים וההערות של המשתתף/ת לאורך הקורס, עם ממוצע.'}</div>
+    <button class="btn pri full" id="exGo">יצירת PDF ושליחה</button>`);
+    $('sheet').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{o.mode=b.dataset.m;draw()});
+    if($('exD'))$('exD').onchange=e=>o.date=e.target.value;
+    if($('exP'))$('exP').onchange=e=>o.pid=e.target.value;
+    if($('exDet'))$('exDet').onchange=e=>o.detail=e.target.checked;
+    $('exGo').onclick=()=>{closeSheet();makePdf(o)};
+  };
+  draw();
+}
+$('pdfBtn').onclick=()=>exportSheet();
+
 /* ---------- PDF ---------- */
-function loadScript(src){return new Promise((r,j)=>{if(document.querySelector(`script[src="${src}"]`))return r();const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s)})}
-const fDate=d=>{if(!d)return'';const [y,m,dd]=d.split('-');return `${+dd}.${+m}.${y}`};
-const fDay=d=>d?new Date(d+'T12:00').toLocaleDateString('he-IL',{weekday:'long'}):'';
-async function makePdf(){
-  const btns=[$('pdfBtn'),$('pdfBtn2')];btns.forEach(b=>b&&(b.disabled=true));toast('מכין PDF…');
+function loadScript(src){return new Promise((r,j)=>{const s=document.createElement('script');s.src=src;s.onload=r;s.onerror=j;document.head.appendChild(s)})}
+async function makePdf(o){
+  const btn=$('pdfBtn');btn.disabled=true;toast('מכין PDF…');
   try{
     await Promise.all([window.html2canvas||loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'),window.jspdf||loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')]);
     await document.fonts.ready;
-    const t=stats(),o=ordered(),pres=[...o.done,...o.fail,...o.pend],off=S.students.filter(s=>s.absent).sort((a,b)=>coll.compare(a.name,b.name));
     const host=document.createElement('div');host.className='pdfhost';document.body.appendChild(host);
-    const pages=[];let body;
-    const title=S.title||'הערכת הדרכות';
-    const newPage=first=>{const p=document.createElement('div');p.className='pp';
-      p.innerHTML=`<div class="pph"><div class="lg">${LOGO_SVG}</div><div class="t"><h1>${esc(title)}</h1><div>${S.title?'הערכת הדרכות · ':''}קורס מדריכים מעשיים</div></div><div class="d">${fDate(S.date)}<small>${fDay(S.date)}</small></div></div>
-      ${first?`<div class="pps"><div><b>${t.graded}<small>/${t.present}</small></b><span>נבחנו</span></div><div class="hl"><b>${fmtAvg(t.avg)}</b><span>ציון ממוצע</span></div><div><b>${t.pass}</b><span>עברו (${PASS()}+)</span></div><div class="red"><b>${t.fail}</b><span>לא עברו</span></div><div><b>${t.absent}</b><span>לא נוכחים</span></div></div>`:''}
-      <div class="ppb"></div><div class="ppf"><span><b style="color:#2aa7e8">avarti</b> · ${esc(title)} · ${fDate(S.date)}</span><span class="pn"></span></div>`;
-      host.appendChild(p);pages.push(p);body=p.querySelector('.ppb');};
-    const TH='<div class="ptr th"><div class="n">#</div><div>שם</div><div class="g">ציון</div><div>הערות</div></div>';
+    const pages=[];let body,ctx={sub:'',date:''};
+    const pass=PASS();
+    const newPage=()=>{const p=document.createElement('div');p.className='pp';
+      p.innerHTML=`<div class="pph"><div class="lg">${LOGO_SVG}</div><div class="t"><h1>${esc(G.name)}</h1><div>${esc(ctx.sub)}</div></div><div class="d">${ctx.date}</div></div>
+      <div class="ppb" style="padding-top:16px"></div><div class="ppf"><span><b style="color:#2aa7e8">avarti</b> · ${esc(G.name)} · ציון עובר ${pass}</span><span class="pn"></span></div>`;
+      host.appendChild(p);pages.push(p);body=p.querySelector('.ppb')};
     const put=(html,head)=>{const w=document.createElement('div');w.innerHTML=html;const el=w.firstElementChild;body.appendChild(el);
-      if(body.scrollHeight>body.clientHeight+1&&body.children.length>(head?2:1)){el.remove();newPage(false);if(head){const h=document.createElement('div');h.innerHTML=head;body.appendChild(h.firstElementChild)}body.appendChild(el)}};
-    newPage(true);
-    body.insertAdjacentHTML('beforeend',TH);
-    pres.forEach((s,i)=>put(`<div class="ptr ${i%2?'z':''} ${isFail(s)?'fl':''}"><div class="n">${i+1}</div><div class="nm">${esc(s.name)}</div><div class="g ${s.grade===''?'e':isFail(s)?'f':''}">${s.grade===''?'—':esc(s.grade)}</div><div class="nt">${esc(s.note)}</div></div>`,TH));
-    if(off.length){put(`<div class="ppsec">לא נוכחים (${off.length})</div>`);off.forEach(s=>put(`<div class="ptr off"><div class="n">—</div><div class="nm">${esc(s.name)}</div><div class="g">לא נכח/ה</div><div class="nt"></div></div>`))}
+      if(body.scrollHeight>body.clientHeight+1&&body.children.length>1){el.remove();newPage();if(head){const h=document.createElement('div');h.innerHTML=head;body.appendChild(h.firstElementChild)}body.appendChild(el)}};
+    const statsBox=t=>`<div class="pps"><div><b>${t.graded}<small>/${t.present}</small></b><span>נבחנו</span></div><div class="hl"><b>${fmtAvg(t.avg)}</b><span>ציון ממוצע</span></div><div><b>${t.pass}</b><span>עברו (${pass}+)</span></div><div class="red"><b>${t.fail}</b><span>לא עברו</span></div><div><b>${t.absent}</b><span>לא נוכחים</span></div></div>`;
+    const dateTxt=d=>`${fDate(d)}<small>${fDay(d)}</small>`;
+    // one grading list, starting on a fresh page
+    const sessionPages=x=>{
+      ctx={sub:sessName(x)+' · ציונים והערות',date:dateTxt(x.date)};newPage();
+      const pf=p=>{const m=mk(x,p);return !m.absent&&m.grade!==''&&+m.grade<pass};
+      const a=G.people,done=a.filter(p=>{const m=mk(x,p);return !m.absent&&m.grade!==''&&!pf(p)}).sort(byName),fail=a.filter(pf).sort(byName),
+        pend=a.filter(p=>{const m=mk(x,p);return !m.absent&&m.grade===''}).sort(byName),off=a.filter(p=>mk(x,p).absent).sort(byName);
+      body.insertAdjacentHTML('beforeend',statsBox(sStats(x)));
+      const TH='<div class="ptr th"><div class="n">#</div><div>שם</div><div class="g">ציון</div><div>הערות</div></div>';
+      body.insertAdjacentHTML('beforeend',TH);
+      [...done,...fail,...pend].forEach((p,i)=>{const m=mk(x,p),f=pf(p);
+        put(`<div class="ptr ${i%2?'z':''} ${f?'fl':''}"><div class="n">${i+1}</div><div class="nm">${esc(p.name)}</div><div class="g ${m.grade===''?'e':f?'f':''}">${m.grade===''?'—':esc(m.grade)}</div><div class="nt">${esc(m.note)}</div></div>`,TH)});
+      if(off.length){put(`<div class="ppsec">לא נוכחים (${off.length})</div>`);off.forEach(p=>put(`<div class="ptr off"><div class="n">—</div><div class="nm">${esc(p.name)}</div><div class="g">לא נכח/ה</div><div class="nt"></div></div>`))}
+    };
+    // comparison table: people × grading lists (8 lists per table)
+    const matrixPages=(list,sub,date)=>{
+      ctx={sub,date};newPage();
+      const ppl=[...G.people].sort(byName);
+      const all=[];list.forEach(x=>ppl.forEach(p=>{const m=mk(x,p);if(!m.absent&&m.grade!=='')all.push(+m.grade)}));
+      const avgAll=all.length?all.reduce((a,b)=>a+b,0)/all.length:null;
+      const pAvg=p=>{const g=list.map(x=>mk(x,p)).filter(m=>!m.absent&&m.grade!=='').map(m=>+m.grade);return g.length?g.reduce((a,b)=>a+b,0)/g.length:null};
+      const below=ppl.filter(p=>{const a=pAvg(p);return a!=null&&a<pass}).length;
+      body.insertAdjacentHTML('beforeend',`<div class="pps" style="grid-template-columns:repeat(4,1fr)"><div><b>${list.length}</b><span>רשימות ציונים</span></div><div><b>${ppl.length}</b><span>משתתפים</span></div><div class="hl"><b>${fmtAvg(avgAll)}</b><span>ממוצע כללי</span></div><div class="red"><b>${below}</b><span>ממוצע מתחת ל־${pass}</span></div></div>`);
+      for(let c=0;c<list.length;c+=8){
+        const part=list.slice(c,c+8),last=c+8>=list.length,cols=`minmax(0,1.7fr) repeat(${part.length},minmax(0,1fr))${last?' 0.95fr':''}`;
+        const TH=`<div class="pmx th" style="grid-template-columns:${cols}"><div class="nm" style="font-size:13px">שם</div>${part.map(x=>`<div>${fDateS(x.date)}<small>${esc(sessName(x))}</small></div>`).join('')}${last?'<div>ממוצע</div>':''}</div>`;
+        if(c){put('<div style="height:18px"></div>')}
+        put(TH);
+        ppl.forEach((p,i)=>{const a=pAvg(p);
+          put(`<div class="pmx ${i%2?'z':''}" style="grid-template-columns:${cols}"><div class="nm">${esc(p.name)}</div>${part.map(x=>{const m=mk(x,p);return m.absent?'<div class="ab">נעדר/ת</div>':m.grade===''?'<div class="v e">—</div>':`<div class="v ${+m.grade<pass?'f':''}">${esc(m.grade)}</div>`}).join('')}${last?`<div class="avg ${a!=null&&a<pass?'f':''}">${fmtAvg(a)}</div>`:''}</div>`,TH)});
+        put(`<div class="pmx tf" style="grid-template-columns:${cols}"><div class="nm" style="font-size:13px">ממוצע הרשימה</div>${part.map(x=>`<div class="v">${fmtAvg(sStats(x).avg)}</div>`).join('')}${last?`<div class="v">${fmtAvg(avgAll)}</div>`:''}</div>`,TH);
+      }
+    };
+    const ss=sessSorted(G);let fname;
+    const safe=t=>String(t).replace(/[\\/:*?"<>|]+/g,'').trim().replace(/\s+/g,'-');
+    if(o.mode==='sess'){const x=G.sessions.find(s=>s.id===o.sid);sessionPages(x);fname=`${safe(G.name)}-${safe(sessName(x))}-${x.date}`}
+    else if(o.mode==='day'){const list=ss.filter(x=>x.date===o.date);
+      if(list.length>1)matrixPages(list,'גיליון יומי · '+list.length+' רשימות',dateTxt(o.date));
+      list.forEach(sessionPages);fname=`${safe(G.name)}-יומי-${o.date}`}
+    else if(o.mode==='course'){matrixPages(ss,'סיכום קורס · כל הרשימות',`${fDateS(ss[0].date)} – ${fDateS(ss[ss.length-1].date)}<small>${ss[ss.length-1].date.slice(0,4)}</small>`);
+      if(o.detail)ss.forEach(sessionPages);fname=`${safe(G.name)}-סיכום-קורס`}
+    else{const p=P(o.pid),st=pStats(p);
+      ctx={sub:'גיליון אישי · '+p.name,date:ss.length?`${fDateS(ss[0].date)} – ${fDateS(ss[ss.length-1].date)}<small>${ss[ss.length-1].date.slice(0,4)}</small>`:''};newPage();
+      body.insertAdjacentHTML('beforeend',`<div class="ppsh"><span style="font-size:28px;color:#12304a;font-weight:700">${esc(p.name)}</span></div>
+        <div class="pps" style="grid-template-columns:repeat(4,1fr)"><div class="hl ${''}"><b>${fmtAvg(st.avg)}</b><span>ממוצע</span></div><div><b>${st.n}</b><span>ציונים</span></div><div class="red"><b>${st.fails}</b><span>מתחת ל־${pass}</span></div><div><b>${st.abs}</b><span>היעדרויות</span></div></div>`);
+      const TH='<div class="ptr th" style="grid-template-columns:44px 1.3fr 92px 1.6fr"><div class="n">#</div><div>הדרכה</div><div class="g">ציון</div><div>הערות</div></div>';
+      body.insertAdjacentHTML('beforeend',TH);
+      ss.forEach((x,i)=>{const m=mk(x,p),f=!m.absent&&m.grade!==''&&+m.grade<pass;
+        put(`<div class="ptr ${m.absent?'off':i%2?'z':''}" style="grid-template-columns:44px 1.3fr 92px 1.6fr"><div class="n">${i+1}</div><div class="nm" style="font-size:16px">${esc(sessName(x))}<div style="font-size:12px;color:#7b93a6;font-weight:400">${fDay(x.date)} ${fDate(x.date)}</div></div><div class="g ${m.absent?'':m.grade===''?'e':f?'f':''}">${m.absent?'לא נכח/ה':m.grade===''?'—':esc(m.grade)}</div><div class="nt">${esc(m.note)}</div></div>`,TH)});
+      fname=`${safe(G.name)}-${safe(p.name)}`}
     pages.forEach((p,i)=>p.querySelector('.pn').textContent=`עמוד ${i+1} מתוך ${pages.length}`);
     const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
     for(let i=0;i<pages.length;i++){const cv=await html2canvas(pages[i],{scale:2,backgroundColor:'#ffffff',logging:false});
       if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297)}
     host.remove();
-    const name=`avarti-${(S.title||'הערכה').replace(/[\\/:*?"<>|]+/g,'').trim().replace(/\s+/g,'-')}-${S.date||today()}.pdf`;
-    const blob=pdf.output('blob'),file=new File([blob],name,{type:'application/pdf'});
+    const name=`avarti-${fname}.pdf`,blob=pdf.output('blob'),file=new File([blob],name,{type:'application/pdf'});
+    window.__lastPdf=blob;
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name})}catch(e){}}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('ה־PDF ירד למכשיר')}
   }catch(e){console.error(e);toast('יצירת ה־PDF נכשלה — בדקו חיבור לאינטרנט')}
-  btns.forEach(b=>b&&(b.disabled=false));
+  btn.disabled=false;
 }
-$('pdfBtn').onclick=makePdf;
+
+/* ---------- app share / install ---------- */
 $('shareBtn').onclick=async()=>{const url=location.href.split('#')[0].split('?')[0],d={title:'avarti',text:'avarti – ציונים והערות להדרכות',url};
   if(navigator.share){try{await navigator.share(d)}catch(e){}return}
   try{await navigator.clipboard.writeText(url);toast('הקישור הועתק')}catch(e){toast(url)}};
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('instBtn').classList.remove('hide')});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(curView==='vHome')$('instBtn').classList.remove('hide')});
 window.addEventListener('appinstalled',()=>{deferredPrompt=null;$('instBtn').classList.add('hide');toast('avarti הותקנה')});
 $('instBtn').onclick=async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice.catch(()=>{});deferredPrompt=null;$('instBtn').classList.add('hide')};
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-
-/* ---------- home ---------- */
-const sortedEvals=()=>[...DB.evals].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.created-a.created);
-const evStats=e=>{const pr=e.students.filter(s=>!s.absent),g=pr.filter(s=>s.grade!=='').map(s=>+s.grade),p=Number(e.pass)||0;
-  return {present:pr.length,graded:g.length,avg:g.length?g.reduce((a,b)=>a+b,0)/g.length:null,fail:g.filter(v=>v<p).length}};
-const TRASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 12.5h9l1-12.5M10 11v5M14 11v5"/></svg>';
-function renderHome(){
-  const ev=sortedEvals();
-  $('gCount').textContent=ev.length?ev.length+' קבוצות':'';
-  $('gList').innerHTML=ev.length?ev.map(e=>{const t=evStats(e),d=e.date?new Date(e.date+'T12:00'):null;
-    return `<div class="gc" data-id="${e.id}"><div class="dt"><b>${d?d.getDate():'—'}</b><span>${d?d.toLocaleDateString('he-IL',{month:'short'}):''}</span></div>
-      <div class="in" data-open="1"><div class="t">${esc(e.title||'קבוצה ללא שם')}</div>
-      <div class="c">נבחנו ${t.graded}/${t.present}${t.avg!=null?` · ממוצע ${fmtAvg(t.avg)}`:''}${t.fail?` · <span class="r">${t.fail} לא עברו</span>`:''}</div>
-      <div class="mb"><i style="width:${t.present?t.graded/t.present*100:0}%"></i></div></div>
-      <button class="del" data-del="1" aria-label="מחיקת קבוצה">${TRASH}</button></div>`}).join('')
-    :'<div class="status" style="padding:30px 0">עוד אין קבוצות — לחצו על "קבוצה חדשה"</div>';
-}
-$('gList').addEventListener('click',e=>{
-  const card=e.target.closest('.gc');if(!card)return;const ev=DB.evals.find(x=>x.id===card.dataset.id);
-  if(e.target.closest('[data-del]')){if(!confirm(`למחוק את הקבוצה "${ev.title||'ללא שם'}" עם כל הציונים וההערות?`))return;DB.evals=DB.evals.filter(x=>x!==ev);save();renderHome();toast('הקבוצה נמחקה');return}
-  S=ev;renderList();show('vList');
-});
-function goHome(){S=null;D=null;review={imgs:[],rows:[]};$('ocrStatus').innerHTML='';renderHome();show('vHome')}
-function newGroup(){S=null;D={title:'',date:today(),pass:DB.lastPass??60};$('dTitle').value='';$('dDate').value=D.date;$('passStart').value=D.pass;$('ocrStatus').innerHTML='';show('vStart')}
-$('newBtn').onclick=newGroup;
-$('brand').onclick=()=>{if(curView!=='vHome')goHome()};
-$('backBtn').onclick=()=>{if(curView==='vReview'){review={imgs:[],rows:[]};show(S?'vList':'vStart')}else goHome()};
 
 /* ---------- init ---------- */
 save();goHome();
